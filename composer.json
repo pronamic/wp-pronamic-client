@@ -36,12 +36,11 @@
 		"phpcompatibility/php-compatibility": "^9.3",
 		"phpcompatibility/phpcompatibility-wp": "^2.1",
 		"pronamic/changelog-md-to-wordpress-plugin-readme-txt": "^1.0",
-		"pronamic/pronamic-cli": "^1.1",
 		"pronamic/wp-coding-standards": "^2.3",
 		"roots/wordpress": "^6.3",
 		"vrana/adminer": "^6.3",
-		"wp-cli/dist-archive-command": "*",
-		"wp-cli/wp-cli-bundle": "*"
+		"wp-cli/dist-archive-command": "^3.2",
+		"wp-cli/wp-cli-bundle": "^3.0"
 	},
 	"scripts": {
 		"build": [
