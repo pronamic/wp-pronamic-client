@@ -8,7 +8,7 @@
 	],
 	"mappings": {
 		"wp-content/plugins/pronamic-client-dev": "./",
-		"wp-content/plugins/pronamic-client": "./build/project/"
+		"wp-content/plugins/pronamic-client": "./build/pronamic-client/"
 	},
 	"testsEnvironment": false
 }

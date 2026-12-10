@@ -2,7 +2,7 @@
 Contributors: pronamic, remcotolsma
 Tags: pronamic
 Requires at least: 3.0
-Requires PHP: 7.4
+Requires PHP: 8.0
 Tested up to: 7.1
 Stable tag: 2.4.1
 License: GPLv2 or later

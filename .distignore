@@ -16,3 +16,9 @@
 .wp-env.json
 
 phpcs.xml.dist
+
+/build/
+
+/node_modules/
+
+/wordpress/

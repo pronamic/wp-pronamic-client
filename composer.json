@@ -19,17 +19,17 @@
 			"automattic/jetpack-autoloader": true
 		},
 		"platform": {
-			"php": "7.4"
+			"php": "8.0"
 		},
 		"platform-check": false,
 		"sort-packages": true,
 		"wp-slug": "pronamic-client"
 	},
 	"require": {
-		"php": ">=7.4",
+		"php": ">=8.0",
 		"automattic/jetpack-autoloader": "^3.1",
 		"pronamic/pronamic-mollie-user-agent": "^1.0",
-		"pronamic/pronamic-wp-updater": "^1.0"
+		"pronamic/pronamic-wp-updater": "^1.0.4"
 	},
 	"require-dev": {
 		"overtrue/phplint": "^9.0",
@@ -37,26 +37,28 @@
 		"phpcompatibility/phpcompatibility-wp": "^2.1",
 		"pronamic/changelog-md-to-wordpress-plugin-readme-txt": "^1.0",
 		"pronamic/pronamic-cli": "^1.1",
-		"pronamic/wp-coding-standards": "^2.0",
+		"pronamic/wp-coding-standards": "^2.3",
 		"roots/wordpress": "^6.3",
-		"vrana/adminer": "^6.0",
+		"vrana/adminer": "^6.3",
 		"wp-cli/dist-archive-command": "*",
 		"wp-cli/wp-cli-bundle": "*"
 	},
 	"scripts": {
 		"build": [
 			"Pronamic\\ChangelogMdToWordPressPluginReadmeTxt\\Synchronizer::run",
-			"rm -rf ./build",
-			"mkdir ./build",
-			"mkdir ./build/stage-1",
-			"rsync --recursive --verbose --exclude-from=.distignore --exclude-from=.gitignore ./ ./build/stage-1/",
+			"rm -rf ./build/stage-1",
+			"rsync --recursive --verbose --exclude-from=.distignore --exclude=/vendor/ ./ ./build/stage-1/",
 			"composer install --no-dev --prefer-dist --optimize-autoloader --working-dir=./build/stage-1/",
-			"vendor/bin/wp i18n make-pot ./build/stage-1/ --slug=pronamic-client",
-			"vendor/bin/wp dist-archive ./build/stage-1/ --plugin-dirname=pronamic-client"
+			"rsync --recursive --delete --delete-excluded --verbose --exclude-from=.distignore ./build/stage-1/ ./build/pronamic-client/",
+			"vendor/bin/wp i18n make-pot ./build/pronamic-client/ --slug=pronamic-client",
+			"vendor/bin/wp i18n make-mo ./build/pronamic-client/languages/",
+			"vendor/bin/wp dist-archive ./build/pronamic-client/ --plugin-dirname=pronamic-client --force"
 		],
-		"translate": [
+		"dist-archive": "wp dist-archive . --plugin-dirname=pronamic-client",
+		"make-pot": [
 			"@build",
-			"rsync --recursive --delete --verbose ./build/project/languages/ ./languages/"
+			"rsync --recursive --delete --verbose ./build/pronamic-client/languages/ ./languages/",
+			"vendor/bin/wp i18n update-po ./languages/pronamic-client.pot"
 		],
 		"phpcbf": "XDEBUG_MODE=off vendor/bin/phpcbf",
 		"phpcs": "XDEBUG_MODE=off vendor/bin/phpcs -s -v --ignore=packages,build",
