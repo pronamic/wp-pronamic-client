@@ -7,6 +7,14 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 <!-- Start changelog -->
 
+## [Unreleased]
+
+### Changed
+
+- Raised the minimum supported PHP version from 7.4 to 8.0.
+
+[Unreleased]: https://github.com/pronamic/wp-pronamic-client/compare/v2.4.1...HEAD
+
 ## [2.4.1] - 2026-08-26
 
 ### Fixed
