@@ -73,6 +73,9 @@ function adminer_object() {
 		// Seed Adminer's own session password server-side, never rendered to the browser.
 		Adminer\set_password( $credentials['driver'], $credentials['server'], $credentials['username'], $credentials['password'] );
 
+		// Mark this session as started via the WordPress login token flow.
+		$_SESSION['pronamic_client_adminer'] = true; // phpcs:ignore WordPressVIPMinimum.Variables.RestrictedVariables.session___SESSION -- Standalone Adminer entry point, Adminer uses PHP sessions.
+
 		header(
 			'Location: ' . Adminer\auth_url(
 				$credentials['driver'],
@@ -84,6 +87,12 @@ function adminer_object() {
 			302
 		);
 
+		exit;
+	}
+
+	// Only sessions started via the login token flow may use Adminer.
+	if ( empty( $_SESSION['pronamic_client_adminer'] ) ) {
+		header( 'HTTP/1.1 403 Forbidden' );
 		exit;
 	}
 
@@ -100,7 +109,7 @@ function adminer_object() {
 		 */
 		public function login( $login, $password ) {
 			if ( defined( 'Adminer\\DRIVER' ) && 'sqlite' === \Adminer\DRIVER ) {
-				return true;
+				return ! empty( $_SESSION['pronamic_client_adminer'] );
 			}
 
 			return parent::login( $login, $password );
