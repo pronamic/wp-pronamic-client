@@ -7,13 +7,24 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 <!-- Start changelog -->
 
-## [Unreleased]
+## [2.5.0] - 2026-12-10
+
+### Fixed
+
+- Restricted the Adminer entry point to sessions started via the login token.
 
 ### Changed
 
 - Raised the minimum supported PHP version from 7.4 to 8.0.
 
-[Unreleased]: https://github.com/pronamic/wp-pronamic-client/compare/v2.4.1...HEAD
+### Composer
+
+- Changed `pronamic/pronamic-wp-updater` from `v1.0.3` to `v1.0.4`.
+	Release notes: https://github.com/pronamic/pronamic-wp-updater/releases/tag/v1.0.4
+
+Full set of changes: [`2.4.1...2.5.0`][2.5.0]
+
+[2.5.0]: https://github.com/pronamic/wp-pronamic-client/compare/v2.4.1...v2.5.0
 
 ## [2.4.1] - 2026-08-26
 

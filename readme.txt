@@ -4,7 +4,7 @@ Tags: pronamic
 Requires at least: 3.0
 Requires PHP: 8.0
 Tested up to: 7.1
-Stable tag: 2.4.1
+Stable tag: 2.5.0
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -30,6 +30,25 @@ Extract the zip file and just drop the contents in the wp-content/plugins/ direc
 == Changelog ==
 
 <!-- Start changelog -->
+
+### [2.5.0] - 2026-12-10
+
+#### Fixed
+
+- Restricted the Adminer entry point to sessions started via the login token.
+
+#### Changed
+
+- Raised the minimum supported PHP version from 7.4 to 8.0.
+
+#### Composer
+
+- Changed `pronamic/pronamic-wp-updater` from `v1.0.3` to `v1.0.4`.
+	Release notes: https://github.com/pronamic/pronamic-wp-updater/releases/tag/v1.0.4
+
+Full set of changes: [`2.4.1...2.5.0`][2.5.0]
+
+[2.5.0]: https://github.com/pronamic/wp-pronamic-client/compare/v2.4.1...v2.5.0
 
 ### [2.4.1] - 2026-08-26
 
